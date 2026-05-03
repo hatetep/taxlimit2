@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    color: #475569;
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    font-family: "Inter", sans-serif;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #0f172a;
+  }
+}
+
+/* Hero entrance animation — CSS keyframes, no GSAP */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-anim {
+  animation: heroFadeUp 0.7s ease-out both;
+}
+.hero-anim-1 { animation-delay: 0s; }
+.hero-anim-2 { animation-delay: 0.12s; }
+.hero-anim-3 { animation-delay: 0.24s; }
+.hero-anim-4 { animation-delay: 0.36s; }
+.hero-anim-5 { animation-delay: 0.48s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim { animation: none; }
+}
+
+/* Scroll reveal — CSS only, no GSAP */
+.sr-base {
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.sr-from-up {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.sr-from-left {
+  opacity: 0;
+  transform: translateX(-36px);
+}
+
+.sr-from-right {
+  opacity: 0;
+  transform: translateX(36px);
+}
+
+.sr-revealed {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Prevent layout shift — reserve space while invisible */
+.sr-base > * {
+  will-change: opacity, transform;
+}

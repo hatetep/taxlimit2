@@ -1,6 +1,6 @@
 name = "taxlimit"
 compatibility_date = "2026-05-04"
-not_found_handling = "404-page"
 
 [assets]
 directory = "./out"
+not_found_handling = "404-page"
